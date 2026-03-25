@@ -893,6 +893,7 @@ def generate_bid_image(request, bid_amount):
     return HttpResponse(byte_io, content_type="image/png")
 
 
+@login_required(login_url="/accounts/login")
 def change_bid_status(request):
     if request.method == "POST":
         try:
